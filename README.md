@@ -2,7 +2,7 @@
 
 **Business question.** Where should a hospital quality team look first for unusually high 30-day readmission rates?
 
-[Download Tableau workbook](tableau/Hospital_Readmissions_Presentation_Tableau.twbx) · [SQL cleaning and KPI definitions](sql/analysis.sql) · [CMS source](https://data.cms.gov/provider-data/dataset/632h-zaca)
+[View live Tableau dashboard](https://public.tableau.com/app/profile/aakanksha.bhondve/viz/Hospital_Readmissions_Presentation_Tableau/HospitalReadmissionsOverview) · [Download Tableau workbook](tableau/Hospital_Readmissions_Presentation_Tableau.twbx) · [SQL cleaning and KPI definitions](sql/analysis.sql) · [CMS source](https://data.cms.gov/provider-data/dataset/632h-zaca)
 
 ![Hospital readmissions dashboard](images/dashboard.png)
 
