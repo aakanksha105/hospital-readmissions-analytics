@@ -25,3 +25,19 @@ SQL keeps facility IDs as text, parses reporting dates, converts unavailable sco
 Run `python3 build.py` from the repository root. Python 3 with SQLite window-function support is sufficient. The script reads `data/`, executes the SQL in `sql/`, and rewrites the CSVs in `results/`.
 
 Open the packaged workbook from `tableau/` in Tableau Public or Tableau Desktop. The workbook includes the dashboard's embedded summary extract. The build script regenerates the SQL results.
+
+
+## Optional PySpark ETL
+
+[readmissions_etl.py](readmissions_etl.py) reads the same CMS extract as the SQLite workflow. It preserves facility IDs as text, parses dates, converts unavailable numeric values to null, and rejects missing or duplicate facility, measure and reporting-period keys.
+
+With Java 21 and Python 3.12 installed, run from the repository root:
+
+```bash
+python3 -m pip install pyspark==4.3.0
+python3 readmissions_etl.py
+```
+
+The script writes cleaned records to `results/spark/clean` and state-level summaries by measure and reporting period to `results/spark/state_summary`, both in Parquet format. For another run, choose a fresh output directory, for example `python3 readmissions_etl.py data/cms-input.csv results/spark-run2`. The SQLite and Tableau workflows remain unchanged.
+
+**Validation.** The full run processed 19,148 records. Hospital counts and reporting coverage matched the SQLite results across all 224 groups. Three rounded mean scores differed by 0.01 (Maine EDAC heart failure, New Mexico COPD readmissions and Puerto Rico heart failure readmissions).
