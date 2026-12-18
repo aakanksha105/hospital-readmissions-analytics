@@ -41,3 +41,15 @@ python3 readmissions_etl.py
 The script writes cleaned records to `results/spark/clean` and state-level summaries by measure and reporting period to `results/spark/state_summary`, both in Parquet format. For another run, choose a fresh output directory, for example `python3 readmissions_etl.py data/cms-input.csv results/spark-run2`. The SQLite and Tableau workflows remain unchanged.
 
 **Validation.** The full run processed 19,148 records. Hospital counts and reporting coverage matched the SQLite results across all 224 groups. Three rounded mean scores differed by 0.01 (Maine EDAC heart failure, New Mexico COPD readmissions and Puerto Rico heart failure readmissions).
+
+
+## Delta Lake tables
+
+After the PySpark run, [publish_delta.py](publish_delta.py) validates the Parquet column names and types, then writes two local Delta Lake tables using delta-rs. Run from the repository root:
+
+```bash
+python3 -m pip install deltalake==1.7.0 pyarrow==26.0.1
+python3 publish_delta.py
+```
+
+Each run replaces the current snapshots in `results/delta/clean` and `results/delta/state_summary` and checks row counts. Each table commits independently. Two consecutive runs created versions 0 and 1 with 19,148 clean records and 224 summaries each. This step loads the extract into memory and is intended for the included dataset.
